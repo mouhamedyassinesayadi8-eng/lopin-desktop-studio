@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LOPIN Access</title>
+    <link rel="stylesheet" href="./login.css">
+</head>
+<body>
+    <div class="backdrop"></div>
+    <main class="login-shell">
+        <section class="brand-card">
+            <img class="brand-logo" src="./assets/icon128.png" alt="LOPIN">
+            <div>
+                <span class="eyebrow">LOPIN DESKTOP</span>
+                <h1>Studio Access</h1>
+                <p>Unlock your private TikTok upload browser and jump straight into TikTok Studio.</p>
+            </div>
+        </section>
+
+        <section id="noticeCard" class="notice-card">
+            <strong id="noticeTitle">Ready</strong>
+            <span id="noticeText">Enter your username and activation code.</span>
+        </section>
+
+        <form id="loginForm" class="login-form">
+            <label class="field">
+                <span>Username</span>
+                <input id="username" type="text" autocomplete="username" placeholder="lopin_user">
+            </label>
+            <label class="field">
+                <span>Activation Code</span>
+                <input id="code" type="password" autocomplete="one-time-code" placeholder="LOPIN-XXXX-XXXX">
+            </label>
+            <button id="activateBtn" class="primary-btn" type="submit">Activate and Open Studio</button>
+        </form>
+
+        <section id="continueSection" class="continue-card hidden">
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <strong>User</strong>
+                    <span id="summaryUser">-</span>
+                </div>
+                <div class="summary-item">
+                    <strong>Plan</strong>
+                    <span id="summaryPlan">-</span>
+                </div>
+                <div class="summary-item">
+                    <strong>Expires</strong>
+                    <span id="summaryExpires">-</span>
+                </div>
+                <div class="summary-item">
+                    <strong>Remaining</strong>
+                    <span id="summaryRemaining">-</span>
+                </div>
+            </div>
+            <div class="action-row">
+                <button id="openStudioBtn" class="primary-btn" type="button">Open Studio</button>
+                <button id="useAnotherBtn" class="ghost-btn" type="button">Use Another Code</button>
+            </div>
+        </section>
+
+        <div id="statusBox" class="status-box">
+            Waiting for license...
+        </div>
+
+        <footer class="footer-row">
+            <span>Desktop access shell</span>
+            <span id="appVersion">v1.0.0</span>
+        </footer>
+    </main>
+
+    <audio id="startupSound" src="./assets/lopin-activated.mp3" preload="auto"></audio>
+
+    <script src="./license-config.js"></script>
+    <script src="./license-client.js"></script>
+    <script src="./login.js"></script>
+</body>
+</html>

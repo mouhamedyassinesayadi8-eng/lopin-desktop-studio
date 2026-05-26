@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LOPIN Desktop Studio</title>
+    <link rel="stylesheet" href="./app.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="control-panel">
+            <div class="panel-head">
+                <div class="brand-pack">
+                    <img src="./assets/icon128.png" alt="LOPIN">
+                    <div>
+                        <span class="eyebrow">LOPIN DESKTOP</span>
+                        <h1>Studio Browser</h1>
+                        <p>Private upload shell for TikTok Studio</p>
+                    </div>
+                </div>
+                <div class="signal-row">
+                    <span id="modeBadge" class="signal-pill is-active">ENGINE ON</span>
+                    <span id="syncBadge" class="signal-pill">SYNC OK</span>
+                </div>
+            </div>
+
+            <section class="hero-card">
+                <span class="hero-label">Current Route</span>
+                <strong id="pageLabel">TikTok Upload</strong>
+                <span id="pageHint">Login to TikTok and drop your video inside the browser.</span>
+            </section>
+
+            <section class="license-card">
+                <div class="summary-grid">
+                    <div class="summary-item">
+                        <strong>User</strong>
+                        <span id="licenseUserValue">-</span>
+                    </div>
+                    <div class="summary-item">
+                        <strong>Plan</strong>
+                        <span id="licensePlanValue">-</span>
+                    </div>
+                    <div class="summary-item">
+                        <strong>Expires</strong>
+                        <span id="licenseExpiresValue">-</span>
+                    </div>
+                    <div class="summary-item">
+                        <strong>Remaining</strong>
+                        <span id="licenseRemainingValue">-</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="action-grid">
+                <button id="goUploadBtn" class="action-card primary-card" type="button">
+                    <span>Open Upload</span>
+                    <small>Jump to the upload page</small>
+                </button>
+                <button id="goStudioBtn" class="action-card" type="button">
+                    <span>Open Studio</span>
+                    <small>Go to TikTok Studio home</small>
+                </button>
+                <button id="reloadBtn" class="action-card" type="button">
+                    <span>Reload</span>
+                    <small>Refresh the browser view</small>
+                </button>
+                <button id="focusBtn" class="action-card" type="button">
+                    <span>Focus Browser</span>
+                    <small>Put the cursor back in TikTok</small>
+                </button>
+                <button id="activateBtn" class="action-card accent-card" type="button">
+                    <span>Activate 60FPS</span>
+                    <small>Inject the LOPIN upload method</small>
+                </button>
+                <button id="deactivateBtn" class="action-card" type="button">
+                    <span>Disable 60FPS</span>
+                    <small>Restore the original browser state</small>
+                </button>
+                <button id="open120PanelBtn" class="action-card primary-card" type="button">
+                    <span>Open 120FPS</span>
+                    <small>Choose a video, patch it, and export the result</small>
+                </button>
+            </section>
+
+            <section id="patch120Card" class="patch-card">
+                <div class="patch-head">
+                    <div>
+                        <span class="hero-label">120FPS Patch</span>
+                        <strong id="patch120Headline">Drop in a source video and run the patch</strong>
+                    </div>
+                    <span id="patch120Badge" class="signal-pill">IDLE</span>
+                </div>
+                <p id="patch120Text">Pick one video, choose the export folder first, then start the patch. When it finishes, the result path will appear here and the folder will open for you.</p>
+
+                <div class="patch-action-grid">
+                    <button id="pick120VideoBtn" class="action-card" type="button">
+                        <span>Select Video</span>
+                        <small>Choose the source video you want to patch</small>
+                    </button>
+                    <button id="pick120ExportBtn" class="action-card" type="button">
+                        <span>Select Export</span>
+                        <small>Choose where the final patched video will be saved</small>
+                    </button>
+                </div>
+
+                <div class="patch-path-stack">
+                    <div class="patch-path-card">
+                        <span class="hero-label">Source Video</span>
+                        <code id="patch120VideoPath">No video selected yet.</code>
+                    </div>
+                    <div class="patch-path-card">
+                        <span class="hero-label">Export Folder</span>
+                        <code id="patch120ExportPath">No export folder selected yet.</code>
+                    </div>
+                </div>
+
+                <div class="patch-launch-row">
+                    <button id="start120PatchBtn" class="action-card accent-card patch-start-card" type="button">
+                        <span>Start Patch</span>
+                        <small>Apply the LOPIN batch patch to the selected video</small>
+                    </button>
+                </div>
+
+                <div id="patch120Flow" class="patch-flow">
+                    <div id="patchStepSource" class="patch-step">
+                        <strong>1</strong>
+                        <span>Source ready</span>
+                    </div>
+                    <div id="patchStepExport" class="patch-step">
+                        <strong>2</strong>
+                        <span>Export ready</span>
+                    </div>
+                    <div id="patchStepRun" class="patch-step">
+                        <strong>3</strong>
+                        <span>Patch running</span>
+                    </div>
+                    <div id="patchStepDone" class="patch-step">
+                        <strong>4</strong>
+                        <span>Result ready</span>
+                    </div>
+                </div>
+
+                <div id="patch120ResultCard" class="patch-result-card hidden">
+                    <div class="patch-result-head">
+                        <div>
+                            <span class="hero-label">Output Video</span>
+                            <strong>Patch completed</strong>
+                        </div>
+                        <span id="patch120ResultBadge" class="signal-pill is-active">READY</span>
+                    </div>
+                    <code id="patch120OutputPath">Your patched video path will appear here.</code>
+                    <div class="patch-result-actions">
+                        <button id="open120FolderBtn" class="action-card" type="button">
+                            <span>Open Export Folder</span>
+                            <small>Jump straight to the output folder</small>
+                        </button>
+                        <button id="show120FileBtn" class="action-card" type="button">
+                            <span>Show Result File</span>
+                            <small>Reveal the patched video in Explorer</small>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="support-card">
+                <div class="support-head">
+                    <div>
+                        <span class="hero-label">Support Tickets</span>
+                        <strong id="supportHeadline">Send a problem to the admin</strong>
+                    </div>
+                    <span id="supportBadge" class="signal-pill">TICKETS READY</span>
+                </div>
+                <p id="supportText">Describe the problem once. The admin will answer from the dashboard, and you will see the reply the next time you open the app or refresh tickets.</p>
+                <textarea id="ticketMessageInput" class="support-note-input support-ticket-input" maxlength="1200" placeholder="Explain the problem here, for example: the upload button is missing after TikTok Studio loads"></textarea>
+                <div class="support-actions">
+                    <button id="submitTicketBtn" class="action-card accent-card" type="button">
+                        <span>Send Ticket</span>
+                        <small>Create a support ticket for the admin</small>
+                    </button>
+                    <button id="refreshTicketsBtn" class="action-card" type="button">
+                        <span>Refresh Replies</span>
+                        <small>Check whether the admin answered you</small>
+                    </button>
+                </div>
+                <div class="support-chat-card">
+                    <div class="support-chat-head">
+                        <strong>Ticket History</strong>
+                        <span id="ticketState">No tickets yet</span>
+                    </div>
+                    <div id="ticketThreadList" class="support-chat-log">
+                        <div class="support-chat-empty">Your tickets and the admin replies will appear here.</div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="statusPanel" class="status-card">
+                <strong>Booting Studio...</strong>
+                <span>Checking your desktop access before opening TikTok.</span>
+            </section>
+
+            <div class="footer-actions">
+                <a id="profileLink" href="https://www.tiktok.com/@lopin_edit">TikTok @lopin_edit</a>
+                <button id="logoutBtn" class="logout-btn" type="button">Log Out</button>
+            </div>
+
+            <div class="version-row">
+                <span>Desktop browser shell</span>
+                <span id="appVersion">v1.0.0</span>
+            </div>
+        </aside>
+
+        <section class="browser-stage">
+            <div class="browser-bar">
+                <div class="browser-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <code id="pageUrl">https://www.tiktok.com/upload</code>
+            </div>
+            <div class="browser-frame">
+                <div id="loadingOverlay" class="loading-overlay">
+                    <div class="loading-core"></div>
+                    <strong>Opening TikTok Studio...</strong>
+                    <span>We are preparing the browser and panel injection.</span>
+                </div>
+                <webview id="studioView" partition="persist:lopin-studio" allowpopups></webview>
+            </div>
+        </section>
+    </div>
+
+    <script src="./license-config.js"></script>
+    <script src="./license-client.js"></script>
+    <script src="./app.js"></script>
+</body>
+</html>

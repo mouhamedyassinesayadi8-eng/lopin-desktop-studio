@@ -1,0 +1,53 @@
+{
+  "name": "lopin-desktop-studio",
+  "version": "1.4.0",
+  "private": true,
+  "description": "Private TikTok Studio desktop browser for LOPIN",
+  "main": "main.js",
+  "author": "LOPIN",
+  "license": "UNLICENSED",
+  "scripts": {
+    "dev": "electron .",
+    "build:win": "electron-builder --win nsis",
+    "release": "electron-builder --win nsis --publish always"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.3"
+  },
+  "devDependencies": {
+    "electron": "^37.2.6",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.lopin.desktopstudio",
+    "productName": "LOPIN Desktop Studio",
+    "artifactName": "LOPIN-Desktop-Studio-${version}.${ext}",
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "signAndEditExecutable": false,
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "LOPIN Desktop Studio"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "mouhamedyassinesayadi8-eng",
+        "repo": "lopin-desktop-studio"
+      }
+    ]
+  }
+}
